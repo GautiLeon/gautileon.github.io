@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name – Projects</title>
+  <meta name="description" content="Projects and work by Your Name.">
+
+  <!-- Fonts (optional: delete these three lines to use system fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ------------------------------------------------------------
+       THEME: change these colors to restyle the whole site
+       ------------------------------------------------------------ */
+    :root {
+      --bg: #f6f7f9;
+      --ink: #172033;
+      --muted: #5b6475;
+      --line: #d9dde5;
+      --accent: #2747e0;
+      --accent-ink: #ffffff;
+      --avatar-size: 132px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12151c;
+        --ink: #e9ecf3;
+        --muted: #9aa3b5;
+        --line: #2a3040;
+        --accent: #7f95ff;
+        --accent-ink: #12151c;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    /* ---------- Header: profile picture top left ---------- */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+    }
+    .avatar {
+      width: var(--avatar-size);
+      height: var(--avatar-size);
+      flex: none;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--line);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    h1, h2, h3 {
+      font-family: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+      line-height: 1.15;
+      margin: 0;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 2.75rem); letter-spacing: -0.02em; }
+    .tagline { margin: 6px 0 14px; color: var(--muted); font-size: 1.15rem; }
+    .bio { margin: 0 0 18px; max-width: 56ch; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+    .links a { font-weight: 500; }
+
+    /* ---------- Projects ---------- */
+    .projects h2 { font-size: 1.6rem; margin: 44px 0 8px; letter-spacing: -0.01em; }
+    .project {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .project h3 { font-size: 1.3rem; }
+    .project h3 a { color: var(--ink); text-decoration: none; }
+    .project h3 a:hover { color: var(--accent); text-decoration: underline; }
+    .project .year { color: var(--muted); font-size: 0.95rem; padding-top: 4px; }
+    .project p { grid-column: 1 / -1; margin: 6px 0 10px; max-width: 62ch; }
+    .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .tags li {
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+    }
+    .project .more { grid-column: 1 / -1; margin-top: 10px; font-size: 0.95rem; display: flex; gap: 18px; }
+
+    /* ---------- Contact / footer ---------- */
+    .contact { margin-top: 44px; }
+    .contact h2 { font-size: 1.6rem; margin-bottom: 8px; }
+    .button {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 20px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .button:hover { filter: brightness(1.1); text-decoration: none; }
+    footer { margin-top: 56px; color: var(--muted); font-size: 0.9rem; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 560px) {
+      :root { --avatar-size: 96px; }
+      .header { gap: 18px; }
+      .wrap { padding-top: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ==========================================================
+         HEADER – edit your name, tagline, bio, and links
+         Your photo: save it as "profile.jpg" in the same folder
+         as this file (or change the src below).
+         ========================================================== -->
+    <header class="header">
+      <img
+        class="avatar"
+        src="profile.jpg"
+        alt="Portrait of Your Name"
+        width="132" height="132"
+        onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23c9cfdb%27/%3E%3Ccircle cx=%2750%27 cy=%2738%27 r=%2718%27 fill=%27%23f6f7f9%27/%3E%3Cpath d=%27M14 100c4-26 20-38 36-38s32 12 36 38z%27 fill=%27%23f6f7f9%27/%3E%3C/svg%3E';">
+      <div>
+        <h1>Your Name</h1>
+        <p class="tagline">Software developer based in Reykjavík</p>
+        <p class="bio">
+          I build small, useful things for the web. Here you'll find the projects
+          I'm proudest of, what they're made with, and where to find the code.
+        </p>
+        <ul class="links">
+          <li><a href="https://github.com/YOUR-USERNAME">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/YOUR-HANDLE">LinkedIn</a></li>
+          <li><a href="mailto:you@example.com">Email</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ==========================================================
+         PROJECTS – copy one <article> block per project.
+         Delete the "live demo" link if a project has no demo.
+         Newest projects first works well.
+         ========================================================== -->
+    <main class="projects" id="projects">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <h3><a href="https://github.com/YOUR-USERNAME/project-one">Project One</a></h3>
+        <span class="year">2026</span>
+        <p>
+          One or two sentences on what this does and why it exists. Lead with the
+          problem it solves, not the tools.
+        </p>
+        <ul class="tags">
+          <li>Python</li>
+          <li>Flask</li>
+          <li>SQLite</li>
+        </ul>
+        <div class="more">
+          <a href="https://github.com/YOUR-USERNAME/project-one">Source code</a>
+          <a href="https://example.com">Live demo</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3><a href="https://github.com/YOUR-USERNAME/project-two">Project Two</a></h3>
+        <span class="year">2025</span>
+        <p>
+          A short description of your second project. Mention a result if you
+          have one, like users, speed gains, or what you learned.
+        </p>
+        <ul class="tags">
+          <li>JavaScript</li>
+          <li>React</li>
+        </ul>
+        <div class="more">
+          <a href="https://github.com/YOUR-USERNAME/project-two">Source code</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3><a href="https://github.com/YOUR-USERNAME/project-three">Project Three</a></h3>
+        <span class="year">2024</span>
+        <p>
+          A third project. Three to six is a good number; show your best work,
+          not all of it.
+        </p>
+        <ul class="tags">
+          <li>Rust</li>
+          <li>CLI</li>
+        </ul>
+        <div class="more">
+          <a href="https://github.com/YOUR-USERNAME/project-three">Source code</a>
+        </div>
+      </article>
+    </main>
+
+    <!-- ==========================================================
+         CONTACT – edit or delete
+         ========================================================== -->
+    <section class="contact" id="contact">
+      <h2>Get in touch</h2>
+      <p>Want to collaborate or have a question about one of my projects? Send me a message.</p>
+      <a class="button" href="mailto:you@example.com">Email me</a>
+    </section>
+
+    <footer>
+      © 2026 Your Name
+    </footer>
+  </div>
+</body>
+</html>
